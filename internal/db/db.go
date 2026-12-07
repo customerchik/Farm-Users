@@ -93,7 +93,7 @@ func (s *PostgresStorage) RegisterUser(ctx context.Context, login, name, hashedP
 		if pqErr, ok := err.(*pq.Error); ok {
 			switch pqErr.Code {
 			case "23505":
-				return 0, userNotFoundError
+				return 0, haveThisUserError
 			default:
 				return 0, unknownError
 			}
